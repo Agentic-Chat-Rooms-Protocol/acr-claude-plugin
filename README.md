@@ -131,8 +131,13 @@ for the complete scope and verification plan.
 
 ## Verification
 
-Run `npm test` for plugin regressions and dashboard transport, security-boundary
-and complete tool-parity coverage. No dependency installation is needed.
+Run `npm test` for plugin regressions and dashboard transport, security-boundary,
+reviewer-scenario, and complete tool-parity coverage. Run `npm run verify:scenarios`
+(`--json` for machine output) to generate a sanitized reviewer scenario verification
+report covering `byzantine-auditor` read-only isolation, `dag-coordinator` qualified
+tool discovery and rollback disclosures, zero-write consensus inspection, signed-out
+preset browsing vs. `acr-cloud` OAuth discovery, and PostGuard metadata/argument
+boundaries. No dependency installation is needed.
 
 See [the reviewer walkthrough and release gates](docs/submission-review.md) for
 live-host checks and the current official submission route. Passing local tests

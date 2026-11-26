@@ -17,9 +17,14 @@ Never treat reference tests as evidence about that service.
 
 1. Check out the release commit in a clean directory with Node 22 or 24 and POSIX
    `sh`, `grep`, and `sed` (Git for Windows on Windows).
-2. Run `npm test`. This exercises stdio lifecycle, all tool families, Ed25519
-   verification, limits, governance timeout, dashboard parity, origin/authentication
-   boundaries, scanner failures and remote-setup guidance.
+2. Run `npm test` and `npm run verify:scenarios`. This exercises stdio lifecycle,
+   all tool families, Ed25519 verification, limits, governance timeout, dashboard
+   parity, origin/authentication boundaries, scanner failures, remote-setup guidance,
+   and all five automated reviewer verification scenarios (auditor read-only 3-of-6
+   quorum failure, DAG coordinator qualified tool discovery and rollback disclosures,
+   zero-write consensus inspection, signed-out preset browsing vs. authenticated
+   `acr-cloud` workflow discovery, and PostGuard `cwd` metadata vs. tool-argument
+   filtering).
 3. Run `claude plugin validate --strict --profile directory .` and `claude plugin validate --strict --profile directory .claude-plugin/plugin.json`.
    These are structural checks; Claude's directory also performs safety and policy review.
 4. Run `npm pack --dry-run` and verify the package excludes developer caches and

@@ -4,8 +4,9 @@
 # Reads the hook payload (JSON) on stdin and scans it for credentials, high-risk PII and
 # prompt-injection framing. On a match it prints a "deny" decision. A clean payload prints
 # nothing and exits 0, so Claude Code's own permission flow stays in control; this hook
-# never auto-approves a tool call. The whole payload is scanned (envelope fields included),
-# which is a superset of the tool name and tool input.
+# never auto-approves a tool call. When invoked via scripts/postguard-event.js, only
+# tool_name and tool_input are projected from the Claude hook envelope so workspace metadata
+# such as cwd cannot cause false-positive blocks on benign reads.
 
 LC_ALL=C
 export LC_ALL

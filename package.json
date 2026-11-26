@@ -23,8 +23,9 @@
     "node": ">=18.8.0"
   },
   "scripts": {
-    "test": "node tests/validate-plugin.js && node --test tests/dashboard.test.js tests/routing.test.js tests/hook-failure.test.js",
+    "test": "node tests/validate-plugin.js && node --test tests/dashboard.test.js tests/routing.test.js tests/hook-failure.test.js tests/reviewer-scenarios.test.js",
     "validate": "npm test",
+    "verify:scenarios": "node scripts/verify-reviewer-scenarios.js",
     "dashboard": "node scripts/acr-mcp-bridge.js --dashboard"
   },
   "repository": {

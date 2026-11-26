@@ -125,6 +125,7 @@ async function startDashboard({ tools, executeTool }) {
       });
       await new Promise((resolve) => {
         const timer = setTimeout(resolve, 150);
+        timer.unref?.();
         const done = () => {
           clearTimeout(timer);
           resolve();

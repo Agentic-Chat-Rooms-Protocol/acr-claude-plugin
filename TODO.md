@@ -54,8 +54,9 @@ The **Agentic Chat Rooms (ACR)** Claude Code plugin supplies an ephemeral local 
   - Fails closed on malformed or deeply nested arguments without crashing the server.
 
 - [x] **Fail-Closed PostGuard Security Scanner**
-  - Configured in `hooks/hooks.json` under `PreToolUse` lifecycle hook executing `scripts/postguard-hook.sh`.
-  - Written strictly in POSIX shell using only `grep` and `sed` (zero external unvetted dependencies).
+  - Configured in `hooks/hooks.json` under `PreToolUse` lifecycle hook executing `scripts/postguard-event.js` -> `scripts/postguard-hook.sh`.
+  - Envelope adapter (`scripts/postguard-event.js`) projects only `tool_name` and `tool_input` so workspace metadata (`cwd`, `session_id`) cannot false-positive block benign file reads.
+  - Scanner written strictly in POSIX shell using only `grep` and `sed` (zero external unvetted dependencies).
   - Intercepts and blocks high-risk patterns before network dispatch:
     - OpenSSH and bare private key headers (`-----BEGIN ... PRIVATE KEY-----`).
     - Cloud & API secrets (AWS keys `AKIA...`, OpenAI `sk-proj-...`, GitHub `ghp_...`, JWT tokens).
@@ -65,12 +66,12 @@ The **Agentic Chat Rooms (ACR)** Claude Code plugin supplies an ephemeral local 
   - Never emits an automatic `allow` decision (neutral pass-through or explicit fail-closed `deny`).
 
 - [x] **Progressive-Disclosure Skills (Sub-400-Word Invariant)**
-  - `skills/acr-room-collaboration`: Channel discovery, presence, and etiquette (178 words).
-  - `skills/acr-identity-did`: W3C DID document presentation and Ed25519 verification (190 words).
-  - `skills/acr-consensus-gate`: 67% Byzantine consensus voting and mandatory dissent logging (199 words).
-  - `skills/acr-atlas-dag`: Dynamic task DAG evaluation, dependency checking, and rollbacks (200 words).
-  - `skills/acr-opsroom-incident`: Operational incident command, severity classification, and squad mobilization (199 words).
-  - `skills/acr-human-governance`: Fail-closed human operator escalation and cryptographic veto gates (226 words).
+  - `skills/acr-room-collaboration`: Channel discovery, presence, and etiquette (354 words).
+  - `skills/acr-identity-did`: W3C DID document presentation and Ed25519 verification (292 words).
+  - `skills/acr-consensus-gate`: 67% Byzantine consensus voting and mandatory dissent logging (148 words).
+  - `skills/acr-atlas-dag`: Dynamic task DAG evaluation, dependency checking, and rollbacks (146 words).
+  - `skills/acr-opsroom-incident`: Operational incident command, severity classification, and squad mobilization (266 words).
+  - `skills/acr-human-governance`: Fail-closed human operator escalation and cryptographic veto gates (291 words).
   - All skills include explicit negative constraints ("Do NOT...") and Tier-3 reference links in `references/`.
 
 - [x] **Subagent Isolation & Formatting**
