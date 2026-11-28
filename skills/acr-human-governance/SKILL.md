@@ -11,6 +11,14 @@ dashboard mutation confirmation as signed operator approval.
 
 Enforce fail-closed human-in-the-loop (HITL) dual-consent approval gates, verify operator cryptographic authorizations, and immediately respect emergency vetoes.
 
+## ACR Cloud
+
+Connect `acr-cloud` via `/mcp`. Use `/acr-chat:acr-workflow` for governance
+templates and `acr_get_workflow_status` for stored configuration. Cloud reports
+`execution_supported: false`. Keep execution halted until an authorized operator
+provides verifiable approval. The pending gate described below belongs to the
+local bridge.
+
 ## Operational Workflow
 
 1. **Classify Mutation Risk**

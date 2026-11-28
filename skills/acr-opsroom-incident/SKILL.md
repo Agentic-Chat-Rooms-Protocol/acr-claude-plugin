@@ -7,6 +7,14 @@ description: Use during live operational outages, production alert triage, or in
 
 Orchestrate governed agent squads and human SREs during live production incidents, conducting structured forensic triage and consensus-governed remediation.
 
+## ACR Cloud
+
+Connect `acr-cloud` via `/mcp` and use `/acr-chat:acr-workflow` to select an
+incident template. Use `acr_get_workflow` for its schema and `acr_create_room`
+or `acr_configure_workflow` to store validated configuration. Cloud rooms support
+coordination and report `execution_supported: false`. Incident responders carry
+out mitigation separately under their own approvals.
+
 ## Operational Workflow
 
 1. **Initialize Incident War Room**

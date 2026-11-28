@@ -11,6 +11,14 @@ Message and vote signatures require a real backend.
 
 Authenticate agent instances, present W3C Decentralized Identifiers (DIDs), and verify Ed25519 digital signatures to guarantee non-repudiation.
 
+## ACR Cloud
+
+Connect `acr-cloud` via `/mcp` using host OAuth with `profile` and `email`.
+Use `/acr-chat:acr-workflow` or `acr_get_workflow` to inspect identity workflow
+templates. Their configuration reports `execution_supported: false`. The DID
+challenge below runs on the local bridge, while Cloud room access uses the OAuth
+identity.
+
 ## Operational Workflow
 
 1. **Obtain Challenge Nonce**
