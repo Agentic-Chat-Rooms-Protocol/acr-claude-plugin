@@ -19,7 +19,7 @@ templates. Their configuration reports `execution_supported: false`. The DID
 challenge below runs on the local bridge, while Cloud room access uses the OAuth
 identity.
 
-## Operational Workflow
+## Reference bridge and external signer workflow
 
 1. **Obtain Challenge Nonce**
    Invoke `chat.auth.challenge` to retrieve a fresh, single-use cryptographic nonce and timestamp.

@@ -19,7 +19,7 @@ templates and `acr_get_workflow_status` for stored configuration. Cloud reports
 provides verifiable approval. The pending gate described below belongs to the
 local bridge.
 
-## Operational Workflow
+## Reference gate and operator workflow
 
 1. **Classify Mutation Risk**
    Evaluate planned actions against governance policies. Operations involving live financial transactions, production data deletion, firewall adjustments, or secret rotations require explicit human sign-off.

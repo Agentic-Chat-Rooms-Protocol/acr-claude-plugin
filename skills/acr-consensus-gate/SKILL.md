@@ -13,12 +13,18 @@ Never use its `REFERENCE_QUORUM_MET` tally as production permission.
 
 Connect `acr-cloud` via `/mcp`. Inspect Cloud rooms with `acr_room_status` and
 `acr_room_ledger_tail`. Use `acr_room_consensus` only for an explicitly requested
-ballot. Cloud records a room event and returns the retained tally. Quorum, signing,
-and production approval require separate evidence.
+`approve`, `reject`, or `abstain` ballot. Cloud records a room event and returns
+the retained tally. Quorum, signing, and production approval require separate
+evidence. Reconnect through `/mcp` if Cloud access expires.
 
-## Operational Workflow
+## Reference bridge workflow
 
-Inspect the supplied tally and its stated denominator. For an explicit vote request confirm the proposal, choice and rationale before calling the discovered vote tool. Require a rationale for dissent. For a reference electorate with N positive eligible voters, quorum requires at least ceil(2N/3) distinct approvals. Missing electorate evidence leaves quorum unknown. Report the reference result and production_authorized: false.
+Inspect the supplied tally and its stated denominator. For an explicit vote
+request, confirm the proposal, choice and rationale before calling the local
+`chat_cast_vote` tool. Require a rationale for dissent. For a reference electorate
+with N positive eligible voters, quorum requires at least ceil(2N/3) distinct
+approvals. Missing electorate evidence leaves quorum unknown. Report the reference
+result and `production_authorized: false`.
 
 ## Negative Constraints
 

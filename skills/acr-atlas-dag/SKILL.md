@@ -17,7 +17,7 @@ for the live template catalog, or `/acr-chat:acr-workflow` to configure a room.
 and rollback below operate on the reference graph. Cloud template operations
 report `execution_supported: false`.
 
-## Operational Workflow
+## Reference bridge workflow
 
 Inspect the graph via `acr_get_dag_state`. Check each required parent’s reported state. For an explicitly requested advance, provide actual output to `acr_advance_dag_node` and report the digest and checkpoint exactly as returned. For rollback, confirm the target checkpoint and inspect the resulting state via the read tool.
 
