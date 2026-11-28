@@ -1,0 +1,20 @@
+Claude Code interactive startup excerpt, 2026-11-28 (Pacific)
+Environment: Linux x86_64, Node v24.22.1, Claude Code 2.1.332
+Plugin checkout: 6e73feb with the Cloud listing, annotation, and skill updates applied
+
+$ claude auth status --json
+{
+  "loggedIn": false,
+  "authMethod": "none",
+  "apiProvider": "firstParty"
+}
+[Only the authentication fields are shown. Exit status 1.]
+
+$ claude --plugin-dir .
+Select login method:
+❯ 1. Claude account with subscription · Individual, Team, or Enterprise
+[Excerpt with terminal formatting removed. Session ended at the sign-in prompt.]
+
+The authenticated walkthrough in docs/submission-review.md remains pending,
+including PreToolUse PostGuard denial in Claude Code. The Cloud checks for /mcp
+OAuth to acr-cloud, /acr-chat:acr-workflow, and /acr-chat:acr-room are also pending.

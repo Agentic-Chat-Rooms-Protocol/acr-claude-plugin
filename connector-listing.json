@@ -23,6 +23,26 @@
   "runtime": {
     "transport": "stdio-jsonrpc-2.0",
     "bridge": "${CLAUDE_PLUGIN_ROOT}/scripts/acr-mcp-bridge.js",
+    "mcpServers": {
+      "acr-server": {
+        "transport": "stdio-jsonrpc-2.0",
+        "bridge": "${CLAUDE_PLUGIN_ROOT}/scripts/acr-mcp-bridge.js",
+        "mode": "local-reference",
+        "toolsCount": 21
+      },
+      "acr-cloud": {
+        "transport": "streamable-http",
+        "url": "https://mcp.agentchatrooms.dev/mcp",
+        "auth": {
+          "type": "oauth",
+          "managedBy": "host",
+          "scopes": ["profile", "email"]
+        },
+        "toolsCount": 11,
+        "workflowsCount": 18,
+        "execution_supported": false
+      }
+    },
     "postguardHook": "${CLAUDE_PLUGIN_ROOT}/scripts/postguard-event.js",
     "pluginRootPathsOnly": true,
     "hasTopLevelBin": false
